@@ -8,6 +8,9 @@ import com.delivery.model.Pedido;
 import com.delivery.model.ItemPedido;
 import com.delivery.model.Produto;
 import java.math.BigDecimal;
+import com.delivery.config.DatabaseConnection;
+import java.sql.Connection;
+import java.sql.SQLException;
 
 public class Main {
 
@@ -74,6 +77,20 @@ public class Main {
         	pedido.adicionarItem(batata, 1);
 
         	pedido.exibirPedido();
+        	
+        	// Testando conexão com PostgreSQL
+
+        	try (Connection conexao = DatabaseConnection.conectar()) {
+
+        	    System.out.println("Conexão com PostgreSQL realizada!");
+        	    System.out.println("Banco de dados: " + conexao.getCatalog());
+
+        	} catch (SQLException e) {
+
+        	    System.out.println("Erro ao conectar ao banco de dados:");
+        	    e.printStackTrace();
+
+        	}
     }
     
     
