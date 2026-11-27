@@ -1,0 +1,6 @@
+# Arquivos compilados Java
+bin/ *.class
+# Maven
+target/
+# Eclipse
+.metadata/
