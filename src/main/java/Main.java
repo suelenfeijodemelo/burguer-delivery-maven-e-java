@@ -11,6 +11,9 @@ import java.math.BigDecimal;
 import com.delivery.config.DatabaseConnection;
 import java.sql.Connection;
 import java.sql.SQLException;
+import com.delivery.dao.ClienteDAO;
+import java.sql.SQLException;
+
 
 public class Main {
 
@@ -78,8 +81,7 @@ public class Main {
 
         	pedido.exibirPedido();
         	
-        	// Testando conexão com PostgreSQL
-
+        	// Testando conexão com PostgreSQL usando jdbc
         	try (Connection conexao = DatabaseConnection.conectar()) {
 
         	    System.out.println("Conexão com PostgreSQL realizada!");
@@ -91,6 +93,37 @@ public class Main {
         	    e.printStackTrace();
 
         	}
+        	
+        	
+        	// Cadastrando cliente no PostgreSQL
+
+        	try {
+
+        	    ClienteDAO clienteDAO = new ClienteDAO();
+
+        	    clienteDAO.cadastrar(cliente);
+
+        	    System.out.println("Cliente cadastrado com sucesso!");
+        	    System.out.println("ID gerado pelo banco: " + cliente.getId());
+
+        	    // Consultando clientes cadastrados
+        	    System.out.println("\n===== CLIENTES CADASTRADOS =====");
+
+        	    for (Cliente c : clienteDAO.listarTodos()) {
+        	        System.out.println("ID: " + c.getId());
+        	        System.out.println("Nome: " + c.getNome());
+        	        System.out.println("Telefone: " + c.getTelefone());
+        	        System.out.println("E-mail: " + c.getEmail());
+        	        System.out.println("-------------------------");
+        	    }
+
+        	} catch (SQLException e) {
+        	    System.out.println("Erro ao cadastrar ou consultar cliente:");
+        	    e.printStackTrace();
+        	}
+        	
+        	
+        	
     }
     
     
