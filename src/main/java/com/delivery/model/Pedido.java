@@ -38,6 +38,14 @@ public class Pedido {
     public BigDecimal getTaxaEntrega() {
         return taxaEntrega;
     }
+    
+    public void setId(Long id) {
+        if (id == null || id <= 0) {
+            throw new IllegalArgumentException("ID do pedido inválido.");
+        }
+
+        this.id = id;
+    }
 
     public void adicionarItem(Produto produto, int quantidade) {
         ItemPedido item = new ItemPedido(produto, quantidade);
