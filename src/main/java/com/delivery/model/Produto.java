@@ -6,6 +6,7 @@ import java.math.BigDecimal;
 public class Produto {
 
     // Atributos
+	private Long id;
     private String nome;
     private String descricao;
     private BigDecimal preco;
@@ -68,6 +69,11 @@ public class Produto {
         return disponivel;
     }
 
+    public Long getId() {
+        return id;
+    }
+
+   
     // Atualizar preço
     public void atualizarPreco(BigDecimal novoPreco) {
 
@@ -86,7 +92,13 @@ public class Produto {
     public void setDisponivel(boolean disponivel) {
         this.disponivel = disponivel;
     }
+    public void setId(Long id) {
+        if (id == null || id <= 0) {
+            throw new IllegalArgumentException("ID inválido.");
+        }
 
+        this.id = id;
+    }
     // Consultar disponibilidade
     public void consultarDisponibilidade() {
 

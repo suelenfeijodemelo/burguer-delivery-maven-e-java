@@ -13,8 +13,10 @@ import java.sql.Connection;
 import java.sql.SQLException;
 import com.delivery.dao.ClienteDAO;
 import java.sql.SQLException;
-
-
+import com.delivery.dao.ProdutoDAO;
+import com.delivery.dao.EnderecoDAO;
+import com.delivery.model.Cliente;
+import com.delivery.model.Endereco;
 public class Main {
 
     public static void main(String[] args) {
@@ -122,7 +124,90 @@ public class Main {
         	    e.printStackTrace();
         	}
         	
+        	/* ======================
+        	 * TESTANDO PRODUTODAO
+        	 ========================
+        	 */
         	
+        	try {
+
+        	    ProdutoDAO produtoDAO = new ProdutoDAO();
+
+        	    Produto hamburguerProduto = new Produto(
+        	        "X-Bacon",
+        	        "Pão, carne, queijo e bacon",
+        	        new BigDecimal("23.00"),
+        	        "Hambúrguer"
+        	    );
+
+        	    produtoDAO.cadastrar(hamburguerProduto);
+
+        	    System.out.println("Produto cadastrado!");
+        	    System.out.println("ID gerado: " + hamburguerProduto.getId());
+
+        	    // Listar produtos
+        	    System.out.println("\n===== PRODUTOS CADASTRADOS =====");
+
+        	    for (Produto p : produtoDAO.listarTodos()) {
+
+        	        System.out.println("ID: " + p.getId());
+        	        System.out.println("Nome: " + p.getNome());
+        	        System.out.println("Preço: R$ " + p.getPreco());
+        	        System.out.println("Categoria: " + p.getCategoria());
+        	        System.out.println("Disponível: " + p.isDisponivel());
+
+        	        System.out.println("-------------------------");
+        	    }
+
+        	    // Buscar produto pelo ID
+        	    Produto encontrado = produtoDAO.buscarPorId(hamburguerProduto.getId());
+
+        	    if (encontrado != null) {
+        	        System.out.println("Produto encontrado: " + encontrado.getNome());
+        	    }
+
+        	} catch (SQLException e) {
+
+        	    System.out.println("Erro ao trabalhar com produtos:");
+        	    e.printStackTrace();
+
+        	}
+        	
+        	try {
+        	    // Recuperar um cliente já cadastrado no banco
+        	    ClienteDAO clienteDAO = new ClienteDAO();
+
+        	    Cliente clienteCadastrado = clienteDAO.listarTodos().get(0);
+
+        	    // Criar um endereço para esse cliente
+        	    Endereco enderecoCadastrado = new Endereco(
+        	        clienteCadastrado,
+        	        "50000-000",
+        	        "Rua das Flores",
+        	        "100",
+        	        "Casa",
+        	        "Boa Vista",
+        	        "Recife",
+        	        "PE"
+        	    );
+
+        	    // Cadastrar o endereço
+        	    EnderecoDAO enderecoDAO = new EnderecoDAO();
+
+        	    enderecoDAO.cadastrar(enderecoCadastrado);
+
+        	    System.out.println("Endereço cadastrado!");
+        	    System.out.println("ID do endereço: " + enderecoCadastrado.getId());
+
+        	    // Listar endereços
+        	    for (Endereco e : enderecoDAO.listarTodos()) {
+        	        e.exibirEndereco();
+        	    }
+
+        	} catch (Exception e) {
+        	    System.out.println("Erro ao cadastrar endereço:");
+        	    e.printStackTrace();
+        	}
         	
     }
     
